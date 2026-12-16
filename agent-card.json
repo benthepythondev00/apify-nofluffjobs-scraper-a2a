@@ -1,0 +1,85 @@
+{
+  "name": "No Fluff Jobs Scraper - Tech Hiring Data",
+  "description": "Scrape No Fluff Jobs listings: title, company, location, salary range, tags, remote flag and direct job URL.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-nofluffjobs-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.5",
+  "documentationUrl": "https://apify.com/benthepythondev/nofluffjobs-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "nofluffjobs.search_jobs",
+      "name": "Search No Fluff Jobs tech job listings",
+      "description": "Search No Fluff Jobs, a European tech job board known for transparent salary ranges, and return normalized job rows with title, company, location, salary range, technology tags, remote flag, direct job URL and source URL. Maps directly to the Apify Actor input schema: searchUrls (up to 20 No Fluff Jobs search URLs with any site filters pre-applied), an optional keyword to build a search URL, and maxResults from 1 to 500.",
+      "tags": [
+        "jobs",
+        "nofluffjobs",
+        "tech-hiring",
+        "job-board",
+        "salaries",
+        "apify"
+      ],
+      "examples": [
+        "Find python jobs on No Fluff Jobs, 25 results",
+        "Search No Fluff Jobs for devops roles with salary ranges",
+        "{\"keyword\": \"python\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "nofluffjobs.hiring_summary",
+      "name": "Summarize No Fluff Jobs hiring and salary data",
+      "description": "Run a No Fluff Jobs search and return deterministic aggregates computed only from the returned rows: job count, remote count and share, counts by company, location and technology tag, and parsed salary ranges grouped by currency and pay period with lower and upper min, max, mean and median. Salary figures come from the visible salary strings returned by the Actor and are never converted, normalized by working time, or tax-adjusted. No figure is estimated or invented.",
+      "tags": [
+        "jobs",
+        "nofluffjobs",
+        "salary-data",
+        "hiring",
+        "market-analysis",
+        "statistics"
+      ],
+      "examples": [
+        "Summarize Python salaries by company and location on No Fluff Jobs",
+        "What is the median salary range for these DevOps job listings?",
+        "{\"skill\": \"nofluffjobs.hiring_summary\", \"keyword\": \"python\", \"maxResults\": 50}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-q6Eu2dyol6Enn07wY-xPGDJk7UvN-nofluffjobs-scraper.png"
+}

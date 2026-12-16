@@ -1,0 +1,66 @@
+# No Fluff Jobs Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the No Fluff Jobs Scraper Apify Actor, returning European tech job listings and deterministic hiring and salary summaries.
+
+## What it is
+
+No Fluff Jobs Scraper A2A is a self-hostable A2A v1.0 agent for No Fluff Jobs, a European tech job board known for transparent salary ranges. It wraps the public Apify Actor at https://apify.com/benthepythondev/nofluffjobs-scraper. AI agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `nofluffjobs.search_jobs`: search No Fluff Jobs with up to 20 search URLs (filters pre-applied on the site) or a keyword, and maxResults from 1 to 500. Returns normalized job rows with title, company, location, salary range, technology tags, remote flag, direct job URL and source URL.
+- `nofluffjobs.hiring_summary`: run a search and compute job count, remote count and share, counts by company, location and technology tag, and parsed salary ranges grouped by currency and pay period with lower and upper min, max, mean and median from the returned rows only.
+
+## Who it is for
+
+Recruiters, talent teams, salary researchers, market analysts and AI agents that need European tech hiring and salary data through an A2A interface or an Apify Actor run.
+
+## Pricing
+
+The underlying Apify Actor is pay-per-event: on the Apify Free tier, `$0.003` per returned job result plus a `$0.00005` actor start event, with lower per-event prices on paid Apify plans. Live prices and terms: https://apify.com/benthepythondev/nofluffjobs-scraper
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-nofluffjobs-scraper-a2a.git
+cd apify-nofluffjobs-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Salary figures are parsed from the visible salary strings returned by the Actor. Currencies and periods are kept separate and are not converted, normalized by working time, or tax-adjusted.
+- Every successful search runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Product page and live pricing: https://apify.com/benthepythondev/nofluffjobs-scraper
+- Source: https://github.com/benthepythondev00/apify-nofluffjobs-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"keyword":"python","maxResults":25}}]}}}
+```
+
+## Example summary task
+
+```json
+{"jsonrpc":"2.0","id":2,"method":"SendMessage","params":{"message":{"messageId":"msg-2","role":"ROLE_USER","parts":[{"data":{"skill":"nofluffjobs.hiring_summary","keyword":"python","maxResults":50}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or by No Fluff Jobs.
